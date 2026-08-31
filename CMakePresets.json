@@ -1,0 +1,73 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "Default (static libs)",
+            "description": "Standard build with static libraries",
+            "binaryDir": "${sourceDir}/build/default",
+            "cacheVariables": {
+                "BUILD_SHARED_LIBS": "OFF",
+                "CLIB_BUILD_EXAMPLES": "ON",
+                "CLIB_BUILD_TESTS": "ON"
+            }
+        },
+        {
+            "name": "shared",
+            "displayName": "Shared Libraries",
+            "description": "Build shared (.so/.dylib) libraries",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/shared",
+            "cacheVariables": {
+                "BUILD_SHARED_LIBS": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug Build",
+            "description": "Debug build with symbols",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_FLAGS": "-g -O0 -fsanitize=address"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release Build",
+            "description": "Optimized release build",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_FLAGS": "-O2 -DNDEBUG"
+            }
+        },
+        {
+            "name": "minimal",
+            "displayName": "Minimal Build",
+            "description": "Only math + container, no extras",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build/minimal",
+            "cacheVariables": {
+                "CLIB_ENABLE_LOG": "OFF",
+                "CLIB_ENABLE_JSON": "OFF",
+                "CLIB_ENABLE_PLUGIN": "OFF",
+                "CLIB_BUILD_EXAMPLES": "OFF"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "default",  "configurePreset": "default" },
+        { "name": "shared",   "configurePreset": "shared" },
+        { "name": "debug",    "configurePreset": "debug" },
+        { "name": "release",  "configurePreset": "release" },
+        { "name": "minimal",  "configurePreset": "minimal" }
+    ],
+    "testPresets": [
+        { "name": "default",  "configurePreset": "default",  "output": { "outputOnFailure": true } },
+        { "name": "shared",   "configurePreset": "shared",   "output": { "outputOnFailure": true } }
+    ]
+}
